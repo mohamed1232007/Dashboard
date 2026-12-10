@@ -1,72 +1,401 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #121212;
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .container {
-            text-align: center;
-            background: #1e1e1e;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            max-width: 400px;
-            width: 90%;
-        }
-        h1 {
-            margin-bottom: 30px;
-            font-size: 2.2rem;
-            color: #0070f3;
-        }
-        .buttons-container {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-        }
-        .btn {
-            flex: 1;
-            padding: 12px 20px;
-            font-size: 1rem;
-            font-weight: bold;
-            color: #fff;
-            background-color: #0070f3;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.3s;
-        }
-        .btn:hover {
-            background-color: #0051a2;
-        }
-        .btn-secondary {
-            background-color: #333;
-        }
-        .btn-secondary:hover {
-            background-color: #555;
-        }
-    </style>
+    <title>Welcome — Auth &amp; Customer Admin Panel</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="home.css">
 </head>
 <body>
+    <div class="lp-shell">
+        <div class="lp-bg-orb lp-bg-orb-one" aria-hidden="true"></div>
+        <div class="lp-bg-orb lp-bg-orb-two" aria-hidden="true"></div>
+        <div class="lp-bg-grid" aria-hidden="true"></div>
 
-    <div class="container">
-        <h1>Welcome</h1>
-        <div class="buttons-container">
-            <a href="/login.html" class="btn">Login</a>
-            <a href="/register.html" class="btn btn-secondary">Register</a>
-        </div>
+        <header class="lp-nav">
+            <div class="lp-nav-inner">
+                <a class="lp-brand" href="/">
+                    <span class="lp-brand-mark" aria-hidden="true">F</span>
+                    <span class="lp-brand-text">Fullstack</span>
+                </a>
+
+                <nav class="lp-nav-links" aria-label="Primary">
+                    <a href="#preview">Live Preview</a>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                </nav>
+
+                <div class="lp-nav-actions" id="navActions">
+                    <a class="lp-btn lp-btn-secondary" href="/login.html">Login</a>
+                    <a class="lp-btn lp-btn-primary" href="/register.html">Register</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="lp-main">
+            <section class="lp-hero">
+                <div class="lp-hero-copy">
+                    <span class="lp-pill">
+                        <span class="lp-pill-dot" aria-hidden="true"></span>
+                        JWT Auth + Customer Admin Panel
+                    </span>
+                    <h1>
+                        Manage customers.
+                        <span>Authenticate securely.</span>
+                    </h1>
+                    <p class="lp-hero-subtitle">
+                        A full-stack Node.js &amp; Express platform with MySQL user authentication,
+                        HTTP-only JWT cookies, role-based routing, and a MongoDB customer management panel.
+                    </p>
+
+                    <div class="lp-hero-cta" id="heroCta">
+                        <a class="lp-btn lp-btn-primary lp-btn-lg" href="/register.html">
+                            Register
+                        </a>
+                        <a class="lp-btn lp-btn-secondary lp-btn-lg" href="/login.html">
+                            Login
+                        </a>
+                        <a class="lp-btn lp-btn-ghost lp-btn-lg" href="#preview">
+                            Try Interactive Preview
+                        </a>
+                    </div>
+
+                    <div class="lp-stats">
+                        <div class="lp-stat">
+                            <strong>MySQL + Mongo</strong>
+                            <span>Dual-database backend</span>
+                        </div>
+                        <div class="lp-stat">
+                            <strong>JWT Cookies</strong>
+                            <span>Protected user &amp; admin routes</span>
+                        </div>
+                        <div class="lp-stat">
+                            <strong>Full CRUD</strong>
+                            <span>Add, view, edit &amp; search</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lp-preview-wrap" id="preview">
+                    <div class="lp-preview-glow" aria-hidden="true"></div>
+                    <div class="lp-preview-window" role="region" aria-label="Interactive Customer Table Preview">
+                        <div class="lp-window-bar">
+                            <div class="lp-window-dots" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span class="lp-window-title">Customer Admin Panel — Interactive Preview</span>
+                            <span class="lp-window-badge">DEMO</span>
+                        </div>
+
+                        <div class="lp-demo-body">
+                            <div class="lp-demo-toolbar">
+                                <input
+                                    type="text"
+                                    id="demoSearch"
+                                    class="lp-demo-search"
+                                    placeholder="Search customers by name or country..."
+                                    aria-label="Search demo customers"
+                                >
+                            </div>
+
+                            <div class="lp-demo-table-wrap">
+                                <table class="lp-demo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Full Name</th>
+                                            <th>Gender</th>
+                                            <th>Country</th>
+                                            <th>Age</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="demoTableBody"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="lp-demo-detail-bar" id="demoDetailBar">
+                                <span>Select a row and click <strong>View</strong> to inspect customer details.</span>
+                            </div>
+
+                            <form class="lp-demo-add-form" id="demoAddForm">
+                                <input
+                                    type="text"
+                                    id="demoNewName"
+                                    placeholder="Full name..."
+                                    aria-label="New customer full name"
+                                >
+                                <input
+                                    type="text"
+                                    id="demoNewCountry"
+                                    placeholder="Country..."
+                                    aria-label="New customer country"
+                                >
+                                <button type="submit">Add Customer</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lp-section" id="features">
+                <div class="lp-section-head">
+                    <span class="lp-kicker">FEATURES</span>
+                    <h2>Built-in capabilities of this platform</h2>
+                    <p>Everything included in this application — from authentication to customer records management.</p>
+                </div>
+
+                <div class="lp-features-grid">
+                    <article class="lp-feature-card">
+                        <div class="lp-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                        </div>
+                        <h3>JWT Cookie Authentication</h3>
+                        <p>Register and sign in with bcrypt-hashed passwords and signed JWT tokens stored safely in HTTP-only cookies.</p>
+                    </article>
+
+                    <article class="lp-feature-card">
+                        <div class="lp-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </div>
+                        <h3>Role-Based Routing</h3>
+                        <p>Regular users are routed to their personal dashboard, while admins get full access to the protected /customers panel.</p>
+                    </article>
+
+                    <article class="lp-feature-card">
+                        <div class="lp-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                            </svg>
+                        </div>
+                        <h3>MySQL &amp; MongoDB Backend</h3>
+                        <p>Stores user accounts and roles in MySQL while managing customer profiles and timestamps in MongoDB.</p>
+                    </article>
+
+                    <article class="lp-feature-card">
+                        <div class="lp-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                            </svg>
+                        </div>
+                        <h3>Customer CRUD Operations</h3>
+                        <p>Add new customers, view full details, edit existing records, and delete entries directly from the EJS admin views.</p>
+                    </article>
+
+                    <article class="lp-feature-card">
+                        <div class="lp-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                        </div>
+                        <h3>Customer Search</h3>
+                        <p>Find any customer record quickly using the built-in search endpoint across your customer directory.</p>
+                    </article>
+
+                    <article class="lp-feature-card">
+                        <div class="lp-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4" />
+                                <path d="M12 2v2" />
+                                <path d="M12 20v2" />
+                                <path d="m4.93 4.93 1.41 1.41" />
+                                <path d="m17.66 17.66 1.41 1.41" />
+                                <path d="M2 12h2" />
+                                <path d="M20 12h2" />
+                                <path d="m6.34 17.66-1.41 1.41" />
+                                <path d="m19.07 4.93-1.41 1.41" />
+                            </svg>
+                        </div>
+                        <h3>Dark/Light Mode &amp; Toast UI</h3>
+                        <p>Includes toast notifications on auth pages and a built-in dark/light theme switcher inside the admin panel.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="lp-section" id="how-it-works">
+                <div class="lp-section-head">
+                    <span class="lp-kicker">HOW IT WORKS</span>
+                    <h2>Simple workflow from sign-up to management</h2>
+                </div>
+
+                <div class="lp-steps-grid">
+                    <div class="lp-step-card">
+                        <span class="lp-step-number">01</span>
+                        <h3>Create an account</h3>
+                        <p>Sign up on the register page with your name, email, and password.</p>
+                    </div>
+                    <div class="lp-step-card">
+                        <span class="lp-step-number">02</span>
+                        <h3>Automatic role check</h3>
+                        <p>Logging in sets your JWT cookie and routes you to Dashboard or Admin Panel based on your role.</p>
+                    </div>
+                    <div class="lp-step-card">
+                        <span class="lp-step-number">03</span>
+                        <h3>Manage customer records</h3>
+                        <p>Admins can list, search, add, view, edit, and delete customers in MongoDB.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lp-cta-banner">
+                <div class="lp-cta-shape" aria-hidden="true"></div>
+                <div class="lp-cta-content">
+                    <span class="lp-kicker">GET STARTED</span>
+                    <h2>Ready to access your workspace?</h2>
+                    <p>Sign in with your account or register a new user to get started.</p>
+                </div>
+                <div class="lp-cta-actions" id="bannerCta">
+                    <a class="lp-btn lp-btn-primary lp-btn-lg" href="/register.html">Register</a>
+                    <a class="lp-btn lp-btn-secondary lp-btn-lg" href="/login.html">Login</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="lp-footer">
+            <div class="lp-footer-inner">
+                <div class="lp-footer-brand">
+                    <span class="lp-brand-mark small" aria-hidden="true">F</span>
+                    <span>Fullstack — Auth &amp; Customer Admin Panel</span>
+                </div>
+                <div class="lp-footer-links">
+                    <a href="#preview">Preview</a>
+                    <a href="#features">Features</a>
+                    <a href="/login.html">Login</a>
+                    <a href="/register.html">Register</a>
+                </div>
+            </div>
+        </footer>
     </div>
 
+    <script>
+        let demoCustomers = [
+            { id: 1, name: "Ali Hassan", gender: "Male", country: "Egypt", age: 28, updated: "2 mins ago" },
+            { id: 2, name: "Sara Ahmed", gender: "Female", country: "UAE", age: 25, updated: "1 hr ago" },
+            { id: 3, name: "Omar Khaled", gender: "Male", country: "Saudi Arabia", age: 32, updated: "Yesterday" }
+        ];
+
+        let searchTerm = "";
+        const tbodyEl = document.getElementById("demoTableBody");
+        const searchEl = document.getElementById("demoSearch");
+        const detailBarEl = document.getElementById("demoDetailBar");
+        const addFormEl = document.getElementById("demoAddForm");
+        const newNameEl = document.getElementById("demoNewName");
+        const newCountryEl = document.getElementById("demoNewCountry");
+
+        function renderTable() {
+            const filtered = demoCustomers.filter((c) =>
+                c.name.toLowerCase().includes(searchTerm) ||
+                c.country.toLowerCase().includes(searchTerm)
+            );
+
+            tbodyEl.innerHTML = "";
+            if (filtered.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 6;
+                td.style.textAlign = "center";
+                td.style.color = "#8f8f8f";
+                td.textContent = "No matching customers.";
+                tr.appendChild(td);
+                tbodyEl.appendChild(tr);
+                return;
+            }
+
+            filtered.forEach((item, index) => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>${item.age}</td>
+                    <td>
+                        <div class="lp-demo-actions">
+                            <button type="button" class="lp-mini-btn">View</button>
+                            <button type="button" class="lp-mini-btn danger">Delete</button>
+                        </div>
+                    </td>
+                `;
+                tr.children[1].textContent = item.name;
+                tr.children[2].textContent = item.gender;
+                tr.children[3].textContent = item.country;
+
+                const [viewBtn, deleteBtn] = tr.querySelectorAll("button");
+                viewBtn.addEventListener("click", () => {
+                    detailBarEl.innerHTML = `
+                        <span><strong>${item.name}</strong> — ${item.gender}, ${item.age} yrs, ${item.country}</span>
+                        <span>Last updated: ${item.updated}</span>
+                    `;
+                });
+                deleteBtn.addEventListener("click", () => {
+                    demoCustomers = demoCustomers.filter((c) => c.id !== item.id);
+                    renderTable();
+                });
+
+                tbodyEl.appendChild(tr);
+            });
+        }
+
+        searchEl.addEventListener("input", (e) => {
+            searchTerm = e.target.value.trim().toLowerCase();
+            renderTable();
+        });
+
+        addFormEl.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = newNameEl.value.trim();
+            if (!name) return;
+            const country = newCountryEl.value.trim() || "Egypt";
+
+            demoCustomers.unshift({
+                id: Date.now(),
+                name,
+                gender: "Male",
+                country,
+                age: 26,
+                updated: "Just now"
+            });
+
+            newNameEl.value = "";
+            newCountryEl.value = "";
+            searchEl.value = "";
+            searchTerm = "";
+            renderTable();
+        });
+
+        renderTable();
+
+        fetch("/api/users/me")
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                if (!data || !data.user) return;
+                const targetUrl = data.user.role === "admin" ? "/customers" : "/dashboard.html";
+                const targetLabel = data.user.role === "admin" ? "Open Admin Panel" : "Open Dashboard";
+
+                document.getElementById("navActions").innerHTML =
+                    `<a class="lp-btn lp-btn-primary" href="${targetUrl}">${targetLabel}</a>`;
+                document.getElementById("heroCta").innerHTML =
+                    `<a class="lp-btn lp-btn-primary lp-btn-lg" href="${targetUrl}">${targetLabel}</a>
+                     <a class="lp-btn lp-btn-ghost lp-btn-lg" href="#preview">Try Interactive Preview</a>`;
+                document.getElementById("bannerCta").innerHTML =
+                    `<a class="lp-btn lp-btn-primary lp-btn-lg" href="${targetUrl}">${targetLabel}</a>`;
+            })
+            .catch(() => {});
+    </script>
 </body>
 </html>
