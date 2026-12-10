@@ -1,18 +1,16 @@
-<nav class="navbar bg-body-tertiary">
-    <div
-        class="container-fluid justify-content-center justify-content-md-between"
-    >
-        <a class="navbar-brand fw-medium fs-3 mb-1 mb-md-0"> System Data</a>
+<nav class="navbar admin-navbar bg-body-tertiary">
+    <div class="container-fluid justify-content-center justify-content-md-between gap-2">
+        <a class="navbar-brand fw-semibold fs-4 mb-1 mb-md-0" href="/customers">System Data</a>
 
-        <form action="/search" method="get" class="d-flex" role="search">
+        <form action="/search" method="get" class="d-flex gap-2" role="search">
             <input
-                class="form-control me-2"
+                class="form-control"
                 name="searchText"
                 type="search"
-                placeholder="Search"
+                placeholder="Search customers..."
                 aria-label="Search"
             />
-            <button class="btn btn-outline-success" type="submit">
+            <button class="btn btn-primary px-3" type="submit">
                 Search
             </button>
         </form>
